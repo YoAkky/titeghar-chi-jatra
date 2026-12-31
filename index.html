@@ -47,7 +47,7 @@ body{font-family:"Tiro Devanagari Marathi","Noto Serif Devanagari",serif;backgro
 main{padding:0 clamp(20px,7vw,80px)}
 section{max-width:560px;margin:0 auto;text-align:center;padding:30px 0}
 main>section:first-of-type{padding-top:6px}
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}.js .reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}.js .reveal.in{opacity:1;transform:none}
 .eyebrow{color:#9a6a12;font-size:1.05rem}
 h1,h2{color:var(--mar);font-weight:400;line-height:1.35}
 h1{font-size:clamp(2.3rem,10vw,3.4rem)}h2{font-size:clamp(1.7rem,7vw,2.2rem);margin-bottom:6px}
@@ -317,7 +317,7 @@ function f(now){g.clearRect(0,0,W,H);for(const p of puffs){p.t+=1/60;p.r+=.7*dpr
 g.globalAlpha=1;for(const p of parts){p.vx*=.985;p.vy=p.vy*.985+.28*dpr;p.x+=p.vx;p.y+=p.vy;p.l-=p.d;if(p.l>0){g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}}
 g.globalAlpha=1;if(now-t0<6800)requestAnimationFrame(f);else cv.remove()}
 requestAnimationFrame(f)}
-function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}
+function observe(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:0,rootMargin:"0px 0px 200px 0px"});document.querySelectorAll(".reveal").forEach(el=>io.observe(el))}
 function bell(){try{const a=document.getElementById("bellsnd");a.currentTime=0;a.play()}catch(e){}}
 chk.addEventListener("change",()=>{if(chk.checked&&!opened){opened=true;dust(36);setTimeout(observe,400)}});
 if(chk.checked&&!opened){opened=true;dust(36);observe()}
@@ -362,7 +362,7 @@ if(!window.open(u,"_blank"))location.href=u}
 document.getElementById("remnote").innerHTML="✅ आता उघडलेल्या पानावर <b>“Save”</b> वर क्लिक करा.";}})();
 const GA_ID="G-B0FBZC2YD0"; /* येथे तुमचा Google Analytics Measurement ID टाका */
 window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
-if(/^G-[A-Z0-9]{8,}$/.test(GA_ID)&&GA_ID!=="G-XXXXXXXXXX"){const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);gtag("js",new Date());gtag("config",GA_ID)}
+if(/^G-[A-Z0-9]{8,}$/.test(GA_ID)&&GA_ID!=="G-XXXXXXXXXX"){const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);gtag("js",new Date());const q=new URLSearchParams(location.search),had=!!(q.get("guest")||"").trim();q.delete("guest");const qs=q.toString();gtag("config",GA_ID,{page_location:location.origin+location.pathname+(qs?"?"+qs:"")});if(had)gtag("event","guest_visit")}
 const track=(n,p)=>{try{gtag("event",n,p||{})}catch(e){}};
 document.addEventListener("click",e=>{const el=e.target.closest("a,button");if(!el)return;const h=el.getAttribute("href")||"";let n="";if(el.id==="remind")n="add_reminder";else if(el.id==="wa")n="share_whatsapp";else if(h.includes("wa.me/919870445908"))n="contact_whatsapp";else if(h.includes("instagram.com"))n="video_instagram";else if(h.includes("youtu"))n="video_youtube";else if(h.includes("google.com/maps"))n="open_map";if(n)track(n)});
 document.getElementById("openinv").addEventListener("change",e=>{if(e.target.checked)track("open_invitation")});
@@ -375,9 +375,9 @@ diya.onclick=()=>{if(diya.classList.contains("lit"))return;diya.classList.add("l
 (function(){const tabs=document.querySelectorAll(".dtab"),ds=[document.getElementById("day1"),document.getElementById("day2")];if(!tabs.length)return;let cur=-1;const show=i=>{cur=i;ds.forEach((d,j)=>d.hidden=j!==i);tabs.forEach((t,j)=>t.classList.toggle("on",j===i));if(i>=0)tabs[0].parentElement.classList.add("seen")};tabs.forEach((t,i)=>t.onclick=()=>{if(cur===i){show(-1);return}show(i);track("day_tab",{day:i+1});ds[i].scrollIntoView({behavior:"smooth",block:"nearest"})});
 const q=new URLSearchParams(location.search).get("phase"),ist=new Date(Date.now()+19800000).toISOString().slice(0,10);show(q==="during"||ist==="2027-01-26"?0:ist==="2027-01-27"?1:-1)})();
 (function(){let saved={};try{saved=JSON.parse(localStorage.getItem("jatra_want")||"{}")}catch(e){}document.querySelectorAll(".want").forEach(b=>{const k=b.dataset.ev;const paint=()=>{const on=!!saved[k];b.textContent=on?"❤️ मला जायचे आहे ✓":"🤍 मला जायचे आहे";b.classList.toggle("on",on);b.closest(".act").classList.toggle("liked",on)};paint();b.onclick=()=>{saved[k]=!saved[k];try{localStorage.setItem("jatra_want",JSON.stringify(saved))}catch(e){}paint();if(saved[k])track("interested_event",{event_name:k})}})})();
-(function(){const clean=v=>(v||"").replace(/[^\p{L}\p{M}\s.]/gu,"").replace(/\s+/g," ").trim().slice(0,30);const g=clean(new URLSearchParams(location.search).get("guest")),el=document.getElementById("guest");if(g&&el){el.textContent="निमंत्रक: "+g+" व परिवार";el.hidden=false;track("guest_visit")}
+(function(){const clean=v=>(v||"").replace(/[^\p{L}\p{M}\s.]/gu,"").replace(/\s+/g," ").trim().slice(0,30);const g=clean(new URLSearchParams(location.search).get("guest")),el=document.getElementById("guest");if(g&&el){el.textContent="निमंत्रक: "+g+" व परिवार";el.hidden=false}
 const inp=document.getElementById("gname"),btn=document.getElementById("gsend");if(!btn)return;btn.onclick=()=>{const n=clean(inp.value);if(!n){inp.focus();inp.placeholder="कृपया तुमचे नाव टाका";return}
-const link="https://titeghar-chi-jatra.vercel.app/?guest="+encodeURIComponent(n);const text="🚩 *भैरवनाथ यात्रा उत्सव, टिटेघर* 🚩\n📅 *२६ व २७ जानेवारी २०२७*\n\n🎉 दोन दिवस, भरगच्च कार्यक्रम!\nढोल-लेझीम, पालखी, ऑर्केस्ट्रा, तमाशा आणि कुस्ती!\n\n🙏 सहकुटुंब, सहपरिवार नक्की या!\n\nनिमंत्रक: *"+n+" व परिवार*\n\n👇निमंत्रण पाहण्यासाठी घंटा वाजवा🔔\n"+link;track("personal_invite");const u="https://wa.me/?text="+encodeURIComponent(text);if(!window.open(u,"_blank"))location.href=u}})();
+const link="https://titeghar-chi-jatra.vercel.app/?guest="+n.replace(/ /g,"+");const text="🚩 *भैरवनाथ यात्रा उत्सव, टिटेघर* 🚩\n📅 *२६ व २७ जानेवारी २०२७*\n\n🎉 दोन दिवस, भरगच्च कार्यक्रम!\nढोल-लेझीम, पालखी, ऑर्केस्ट्रा, तमाशा आणि कुस्ती!\n\n🙏 सहकुटुंब, सहपरिवार नक्की या!\n\nनिमंत्रक: *"+n+" व परिवार*\n\n👇निमंत्रण पाहण्यासाठी घंटा वाजवा🔔\n"+link;track("personal_invite");const u="https://wa.me/?text="+encodeURIComponent(text);if(!window.open(u,"_blank"))location.href=u}})();
 const T=new Date(CONFIG.when).getTime();
 function tick(){let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
 document.getElementById("cd-d").textContent=mr(d);document.getElementById("cd-h").textContent=mr(h);document.getElementById("cd-m").textContent=mr(m);document.getElementById("cd-s").textContent=mr(s)}
